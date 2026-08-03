@@ -1,0 +1,61 @@
+/*
+ * Glaze framework styles (@import "@glaze/core/..." and @import "tailwindcss")
+ * are automatically injected before this file during build and dev.
+ * Add your custom styles and @source directives below.
+ */
+
+/* Tell Tailwind to scan all local renderer window files for class names */
+@source "./**/*.{ts,tsx}";
+@source not "./preload.ts";
+@source not "./dev/**/*";
+
+/*
+ * Afterwrap theme — intimate, editorial, sophisticated.
+ * Warm ivory surfaces, deep ink/aubergine text, one restrained vermilion accent.
+ * Light seeds are authored at elevated saturation because --bg composites at
+ * ~40% over the native window material (see glaze-theming).
+ */
+:root {
+  --bg: #f0e0c0;
+  --bg-secondary: #e8d4ad;
+  --fg: #2b2230;
+  --theme-accent: #d1452f;
+  --selection: #d1452f;
+}
+
+.dark {
+  --bg: #171319;
+  --bg-secondary: #1f1922;
+  --fg: #f0e7db;
+  --theme-accent: #f26a4f;
+  --selection: #f26a4f;
+}
+
+/* Afterlife timeline reveal — respects reduced-motion. */
+@keyframes aw-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aw-rise {
+  animation: aw-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aw-meter-fill {
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aw-rise {
+    animation: none;
+  }
+  .aw-meter-fill {
+    transition: none;
+  }
+}
